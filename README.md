@@ -25,6 +25,12 @@ parallel with `aiohttp`, so 50 symbols take about as long as one.
 
 Only public order-book endpoints are used. No API key is needed.
 
+The alert is one line per coin, in this format (numbers here are made up):
+
+```
+XYZ_USDT: Bitpin ask 0.0412 is 1.43% below the Bybit-based price 0.0418 (threshold 1.0%) at 2026-11-17 14:02:11
+```
+
 ## Run it
 
 ```bash
@@ -39,7 +45,7 @@ python -m pytest -q
 
 * Top-of-book only. A 2% gap on a book with $50 on the ask side is not the
   same as a 2% gap with $50,000, and this tool does not check depth yet.
-* I built the first version at work to keep an eye on our prices, and this is
+* I built the first version at work to keep an eye on Bitpin's prices, and this is
   a cleaned-up public rewrite with no keys or internal settings. I wrote it
   with a lot of help from AI tools.
 
